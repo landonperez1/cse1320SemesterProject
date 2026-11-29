@@ -1,4 +1,5 @@
-#include "Yu_Gi_Oh.h"
+#include "card.h"
+#include "player.h"
 
 
 void printMenu(){ // temp menu to use while debuging will be changed when new functions and completion 
