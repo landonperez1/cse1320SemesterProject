@@ -13,12 +13,17 @@ typedef struct monstercard //values for monstercards based on canvas guidlines
     int attkValue;
     int defenseValue;
     int monsterType;
-
+    int id;
 
 }MonsterCard;
 
 void clearInput(int *input);
 
+void defaultCards(MonsterCard cards[]);
 
+int getTypeBonus(int attackerType, int defenderType);
 
+void printCard(MonsterCard card);
+
+int searchCard(char name[], int attk, int def, int type,int ID);
 #endif

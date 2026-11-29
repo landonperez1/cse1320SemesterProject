@@ -6,11 +6,12 @@
 
 //meant for all player/deck related functions
 
-typedef struct player{ // values for players based on cavas exept last one didnt understand it too sick rn
+typedef struct player{ // values for players based on cavas 
     char name[50];
     int lifePoints;
     MonsterCard deck[deckSize];
     MonsterCard hand[deckSize];
+    int currentHandCount;
 
     //data needed to manage the player's attack and defense queues
     MonsterCard attkQueue[deckSize];
@@ -24,8 +25,17 @@ typedef struct player{ // values for players based on cavas exept last one didnt
     int defCurrent;
 }Player;
 
-void createPlayers(Player *p1, Player *p2, char playerOne[50], char playerTwo[50]);
+
+void createPlayers(Player *p1, Player *p2, char playerOne[50], char playerTwo[50], int *playersCreated);
 
 void initilizeDeck(Player *p1, Player *p2);
+
+void initilizeHandAndQueues(Player *p1, Player *p2);
+
+void printDeck(Player *player);
+
+int searchDeck(int ID, Player *player, int *cardPos);
+
+void changeDeck(Player *player);
 
 #endif
