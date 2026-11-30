@@ -55,14 +55,6 @@ void defaultCards(MonsterCard cards[]){ // abilities not taken into effect canva
     cards[29] = (MonsterCard){"Harpie Lady", 1300, 1400, BEAST,29};
 }
 
-int getTypeBonus(int attackerType, int defenderType) { // takes the 2 cards type then subtracts the attackers type from the defenders and if the remander is 1 or 2 gives a bonus
-    int diff = (defenderType - attackerType + 5) % 5;
-    if (diff == 1 || diff == 2) {
-        return 300; // Attacker has type advantage
-    }
-    return 0;
-}
-
 /*
  * =========================================================================
  * MONSTER TYPE MATCHUP CHART (+300 ATK BONUS)
@@ -77,6 +69,15 @@ int getTypeBonus(int attackerType, int defenderType) { // takes the 2 cards type
  *   5 | FIEND         | Warrior (1), Dragon (2)  | Beast (3), Spellcaster (4)
  * =========================================================================
  */
+int getTypeBonus(int attackerType, int defenderType) { // takes the 2 cards type then subtracts the attackers type from the defenders and if the remander is 1 or 2 gives a bonus
+    int diff = (defenderType - attackerType + 5) % 5;
+    if (diff == 1 || diff == 2) {
+        return 300; // Attacker has type advantage
+    }
+    return 0;
+}
+
+
 
 void printCard( MonsterCard card){ // prints out the details of the card sent through the function 
 
@@ -91,6 +92,14 @@ void printCard( MonsterCard card){ // prints out the details of the card sent th
     }
 
         printf("%s \nATTK:%d DEF:%d TYPE:%s ID: %d\n", card.name, card.attkValue, card.defenseValue, type, card.id);}
+        
+void PrintAllDefaultCards(){
+    MonsterCard cards[30];
+    defaultCards(cards);
+    for (int i = 0; i < 30; i++){
+        printCard(cards[i]);
+    }
+}
 
 int searchCard(char name[], int attk, int def, int type, int ID){ // searches the collection of cards with the data provided through the function and prints if it exists or not 
     MonsterCard cards[30];

@@ -530,10 +530,13 @@ void changeDeck(Player *player){ //asks the player for all the details of the ca
     int ID;
 
     //all asking the user for card details
+    printf("Here all avalible cards:\n");
+    printAllCards();
+
     printf("What card would you like to add?\n");
 
     printf("Monster Name: ");
-    scanf("%s", &name);
+    scanf(" %49[^\n]", name);
 
     printf("Montser Attk: ");
 

@@ -25,5 +25,7 @@ int getTypeBonus(int attackerType, int defenderType);
 
 void printCard(MonsterCard card);
 
+void printAllDefaultCards();
+
 int searchCard(char name[], int attk, int def, int type,int ID);
 #endif
